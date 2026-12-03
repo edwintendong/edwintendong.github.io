@@ -4,7 +4,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title> Edwine's Research </title>
+    <title> Edwine's Codes &amp; Tutorials </title>
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="code_highlight.css" />
   </head>
@@ -17,36 +17,90 @@
           <li><a href="about.html">About Me </a></li>
           <li><a href="research.html">My research</a></li>
           <li><a href="publications.html">Publications</a></li>
-          <li><a href="codes.html">Codes</a></li>
-          <li><a href="#">Conferences/Workshopss</a></li>
+          <li><a href="conferences.html">Conferences/Workshops</a></li>
+          <li><a href="codes.html">Tutorials/Codes</a></li>
           <li><a href="#">Gallery</a></li>
-          <li><a href="#">Contact/Social Media	</a></li>
+          <li><a href="contact.html">Contact/Social Media</a></li>
         </ul>
       </nav>
     </header> 
     
-    <div style="height: 80px;"></div>
-    
-    <div style="padding: 50px;"> <p> I am passionate about solving problems with code. My approach is to write simple, easy-to-understand code that utilizes popular Python packages, rather than focusing on optimization or specialized libraries. I've developed several scripts for analyzing the results of Molecular Dynamics and Monte Carlo simulations, with a focus on creating accessible and straightforward solutions.</p>  <p> For highly optimized Molecular Dynamics analysis tools, you can explore popular packages like <strong style="font-size:20px;"> <a href="https://freud.readthedocs.io/en/latest/" target="_blank">freud</a> </strong> and <strong style="font-size:20px;">  <a href="https://www.mdanalysis.org/" target="_blank">MDAnalysis</a>  </strong>. </a> </p> </div>
-    
-    <div class="row">
-    <div class="single_column" style="background-color:#F5F5F5;">
-        <h2 style="text-align: left; color: #175d69;"> 1. Radial distribution function of 3D Lennard-Jones liquid </h2>
-            <div style="height: 10px;"> </div>
-        <p>
- The RDF provides insight into the structure and organization of atoms or molecules within a simulation system by calculating the probability of finding particles at a given distance from a reference particle. This information is crucial for understanding the underlying interactions and packing structures in molecular systems. Below is the code for calculating the RDF for a 3D Lennard-Jones liquid system.
-    </p>
-    </div>
-    </div> 
-  
-                <div style="height: 10px;"> </div>
-    <div style="display: flex; justify-content: center;"> 
-    <iframe src="test.html" width="60%" height="300px" style="border:none; background-color:#E0E0E0;margin: 0 auto;"> </iframe> 
-    </div>
- 
-    <div style="height: 80px;"></div>
- 
- hsbshbcsbcsbcshcsh
- 
+<main class="content-wrapper about-section section-padding">
+
+      <section class="cv-cta-banner">
+        <h2>Codes &amp; Tutorials</h2>
+        <p>Simple, step-by-step tutorials on molecular simulation, with short Python scripts for the analysis. The code is written to be easy to read rather than fast. For optimized analysis tools, see <a href="https://freud.readthedocs.io/en/latest/" target="_blank" style="color: inherit; text-decoration: underline;">freud</a> and <a href="https://www.mdanalysis.org/" target="_blank" style="color: inherit; text-decoration: underline;">MDAnalysis</a>.</p>
+      </section>
+
+      <section class="section-padding">
+        <h2>Tutorial 1: Structure and dynamics of a simple liquid</h2>
+
+        <ul class="cv-entry-list">
+          <li class="cv-entry">
+            <h3>Introduction</h3>
+            <p>The Lennard-Jones (LJ) fluid is the textbook model of a simple liquid: spherical particles that repel at short distances and attract weakly at longer distances,</p>
+            <p class="tutorial-eq">U(r) = 4&epsilon; [ (&sigma;/r)<sup>12</sup> &minus; (&sigma;/r)<sup>6</sup> ]</p>
+            <p>Despite its simplicity, it captures the essential physics of noble-gas liquids such as argon. In this tutorial we simulate an LJ liquid with molecular dynamics (MD) in <a href="https://www.lammps.org/" target="_blank">LAMMPS</a>, then analyse the trajectory to get its <b>structure</b> from the radial distribution function g(r), and its <b>dynamics</b> from the mean squared displacement (MSD). Everything is in reduced LJ units (&sigma; = &epsilon; = m = 1).</p>
+            <div class="skills-tags">
+              <span class="skill-tag">N = 1000</span>
+              <span class="skill-tag">&rho;* = 0.8</span>
+              <span class="skill-tag">T* = 1.0</span>
+              <span class="skill-tag">r<sub>c</sub> = 2.5&sigma;</span>
+              <span class="skill-tag">&Delta;t = 0.005&tau;</span>
+            </div>
+          </li>
+
+          <li class="cv-entry">
+            <h3>Step 1: Simulate the liquid with LAMMPS</h3>
+            <span class="meta-info">Script: in.lj_liquid &middot; run time about 1 minute on one core</span>
+            <ul>
+              <li><b>Initial configuration.</b> 1000 particles are placed on a 10 &times; 10 &times; 10 simple cubic lattice in a cubic box of side L = (N/&rho;*)<sup>1/3</sup> = 10.77&sigma;. A lattice start avoids overlapping particles, which would produce huge forces in the first steps. Periodic boundaries are used in all directions.</li>
+              <li><b>Melting.</b> At &rho;* = 0.8 and T* = 1 the LJ system is a liquid, so the initial lattice must melt. Velocities are drawn at T* = 3 and the system is run for 10 000 steps with a Nos&eacute;&ndash;Hoover thermostat to destroy the lattice quickly and lose memory of the starting structure.</li>
+              <li><b>Equilibration.</b> The thermostat target is lowered to T* = 1 and the system is equilibrated for 50 000 steps (NVT).</li>
+              <li><b>Production (NVE).</b> The thermostat is removed and Newton&rsquo;s equations are integrated with velocity Verlet for 10 000 steps. A thermostat perturbs particle velocities, so dynamical quantities like the MSD are measured without one. Check the log: the total energy should stay constant and the temperature should fluctuate around 1.</li>
+              <li><b>Output.</b> Positions are written every 10 steps to <code>traj.xyz</code> (1000 frames, about 26 MB).</li>
+            </ul>
+            <p>Run it with <code>lmp -in in.lj_liquid</code>.</p>
+            <a href="tutorials/lj_liquid/in.lj_liquid" download class="btn btn-secondary">Download LAMMPS script</a>
+          </li>
+
+          <li class="cv-entry research-entry">
+            <div>
+              <h3>Step 2: Structure, the radial distribution function</h3>
+              <span class="meta-info">Script: rdf.py &middot; run with <code>python rdf.py traj.xyz</code></span>
+              <p>The radial distribution function g(r) measures how the local density around a particle compares with the average density &rho;:</p>
+              <p class="tutorial-eq">g(r) = &lang; n(r) &rang; / ( &rho; &middot; 4&pi;r<sup>2</sup>dr )</p>
+              <p>where n(r) is the number of particles in a thin shell between r and r + dr around a reference particle. The script reads every 10th frame and computes all pair distances using the minimum image convention. It histograms them up to half the shortest box length and normalizes each shell by the ideal-gas count. It writes <code>rdf.dat</code> and <code>rdf.png</code>.</p>
+              <p><b>What to expect:</b> g(r) = 0 below about 0.9&sigma; (particles cannot overlap). The first peak, the nearest-neighbour shell, is near r &asymp; 1.09&sigma; with height about 2.65. The weaker oscillations that follow decay to 1, showing a liquid with short-range order but no long-range order. A crystal would instead show sharp peaks that persist at large r.</p>
+              <a href="tutorials/lj_liquid/rdf.py" download class="btn btn-secondary">Download rdf.py</a>
+            </div>
+            <img src="tutorials/lj_liquid/rdf.png" alt="Radial distribution function of the LJ liquid at density 0.8 and temperature 1">
+          </li>
+
+          <li class="cv-entry research-entry">
+            <div>
+              <h3>Step 3: Dynamics, the mean squared displacement</h3>
+              <span class="meta-info">Script: msd.py &middot; run with <code>python msd.py traj.xyz</code></span>
+              <p>The MSD measures how far particles travel on average in a time t. Using the Einstein relation, the self-diffusion coefficient D follows from its long-time slope:</p>
+              <p class="tutorial-eq">MSD(t) = &lang; |r<sub>i</sub>(t<sub>0</sub> + t) &minus; r<sub>i</sub>(t<sub>0</sub>)|<sup>2</sup> &rang; &nbsp;&nbsp;&rarr;&nbsp;&nbsp; D = lim<sub>t&rarr;&infin;</sub> MSD(t) / 6t</p>
+              <p>Positions in the .xyz file are wrapped into the box, so the script first unwraps them by adding up the minimum-image displacement between consecutive frames. It then averages over all particles and over many time origins t<sub>0</sub>, and fits a straight line to the long-time part. It writes <code>msd.dat</code> and <code>msd.png</code>.</p>
+              <p><b>What to expect:</b> on a log-log plot there are two regimes. At short times (t &lt; 0.1&tau;) particles move freely between collisions, giving the <i>ballistic</i> regime MSD &asymp; 3k<sub>B</sub>T t<sup>2</sup>/m. At long times collisions randomize the motion, giving the <i>diffusive</i> regime MSD = 6Dt with a slope of 1. The fit gives D &asymp; 0.06&ndash;0.07 &sigma;<sup>2</sup>/&tau;; the exact value varies a little from run to run.</p>
+              <a href="tutorials/lj_liquid/msd.py" download class="btn btn-secondary">Download msd.py</a>
+            </div>
+            <img src="tutorials/lj_liquid/msd.png" alt="Mean squared displacement of the LJ liquid on a log-log scale, showing ballistic and diffusive regimes">
+          </li>
+
+          <li class="cv-entry">
+            <h3>Things to try</h3>
+            <ul>
+              <li>Lower the temperature or raise the density and watch the peaks of g(r) sharpen and D decrease.</li>
+              <li>Keep the thermostat on during production and compare D with the NVE value.</li>
+              <li>Repeat with 4000 particles to check finite-size effects on D.</li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+    </main>
   </body>
 </html>

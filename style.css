@@ -101,6 +101,7 @@
 
 .header {
   position: fixed;
+  z-index: 10;
   top: 0;
   left: 0;
   width: 100%;
@@ -159,6 +160,7 @@
   justify-content: space-evenly;
   align-items: center;
   margin: 0 auto;
+  padding: 120px 20px 40px; /* clear the fixed navbar */
 }
 
 .hero-section .hero {
@@ -176,6 +178,28 @@
   font-size: 1.2rem;
   margin-bottom: 20px;
   color: #c9c7c7;
+}
+
+.hero-name {
+  font-size: 3.5rem;
+  line-height: 1.1;
+  margin-bottom: 20px;
+}
+
+.hero-section .side {
+  max-width: 400px;
+}
+
+.hero-sub {
+  color: #47b2e4;
+  margin: 25px 0 10px;
+}
+
+.hero-list {
+  color: #c9c7c7;
+  font-size: 1.05rem;
+  padding-left: 20px;
+  line-height: 1.6;
 }
 
 .hero-section .buttons {
@@ -202,7 +226,7 @@
 
 .hero-section .buttons .learn {
   border: 1px solid #fff;
-  border-radius: 0.375rem;s
+  border-radius: 0.375rem;
 }
 
 .hero-section .buttons a:hover {
@@ -249,6 +273,10 @@
 
   .header .buttons {
     display: none;
+  }
+
+  .hero-section {
+    flex-direction: column;
   }
 
   .hero-section .hero {
@@ -356,12 +384,59 @@ a:hover {
     color: var(--primary-color);
 }
 
+.cv-entry ul {
+    padding-left: 20px;
+}
+
+.cv-entry ul li {
+    margin-bottom: 4px;
+}
+
 .cv-entry .meta-info {
     display: block;
     font-style: italic;
     color: #666;
     margin-bottom: 5px;
     font-size: 0.9rem;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 15px;
+}
+
+.contact-grid .cv-entry {
+    margin-bottom: 0;
+}
+
+.research-tags {
+    justify-content: center;
+}
+
+.research-entry {
+    display: flex;
+    gap: 25px;
+    align-items: center;
+}
+
+.research-entry img {
+    width: 35%;
+    max-width: 400px;
+    height: auto;
+}
+
+.research-entry p {
+    margin-bottom: 15px;
+}
+
+@media (max-width: 768px) {
+    .research-entry {
+        flex-direction: column;
+    }
+    .research-entry img {
+        width: 100%;
+    }
 }
 
 .skills-tags {
@@ -454,4 +529,22 @@ a:hover {
     color: #666;
     display: block;
     margin-top: 5px;
+}
+
+.tutorial-eq {
+    text-align: center;
+    font-family: "Times New Roman", serif;
+    font-size: 1.1rem;
+    margin: 10px 0;
+}
+
+.cv-entry p {
+    margin-bottom: 10px;
+}
+
+.cv-entry code {
+    background-color: #e8e8e8;
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-family: monospace;
 }

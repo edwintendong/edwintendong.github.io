@@ -1,0 +1,50 @@
+# ------------------------------------------------------------------
+# NVE molecular dynamics of a simple Lennard-Jones liquid
+# Reduced (LJ) units: density rho* = 0.8, temperature T* = 1.0
+# N = 1000 particles started from a simple cubic lattice
+# Run with:  lmp -in in.lj_liquid
+# ------------------------------------------------------------------
+
+units           lj
+atom_style      atomic
+dimension       3
+boundary        p p p
+
+# ---- initial configuration: simple cubic lattice, 10 x 10 x 10 ----
+# 1 atom per cell x 1000 cells = 1000 particles in a cubic box
+# of side L = (1000/0.8)^(1/3) = 10.772 sigma
+lattice         sc 0.8
+region          box block 0 10 0 10 0 10
+create_box      1 box
+create_atoms    1 box
+mass            1 1.0
+
+# ---- interactions: LJ cut at 2.5 sigma, energy shifted to zero ----
+pair_style      lj/cut 2.5
+pair_coeff      1 1 1.0 1.0 2.5
+pair_modify     shift yes
+neighbor        0.3 bin
+neigh_modify    every 1 delay 0 check yes
+
+timestep        0.005
+thermo          1000
+thermo_style    custom step temp pe ke etotal press
+
+# ---- step 1: melt the crystal at high temperature (T* = 3) ----
+velocity        all create 3.0 87287 dist gaussian mom yes rot yes
+fix             1 all nvt temp 3.0 3.0 0.5
+run             10000
+unfix           1
+
+# ---- step 2: equilibrate at T* = 1 with a Nose-Hoover thermostat ----
+fix             1 all nvt temp 1.0 1.0 0.5
+run             50000
+unfix           1
+
+# ---- step 3: production run in the NVE ensemble ----
+# The thermostat is removed; total energy should now be conserved.
+reset_timestep  0
+fix             2 all nve
+# Positions every 10 steps. They are wrapped into the box; msd.py unwraps them.
+dump            1 all xyz 10 traj.xyz
+run             10000
